@@ -1,0 +1,536 @@
+/* Google Fonts - Handwritten Style */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Poor+Story&display=swap');
+
+/* CSS Variables - Color Scheme */
+:root {
+    /* Main Colors */
+    --primary-pink: #FF69B4;
+    --primary-green: #2E8B57;
+    
+    /* Accent Colors */
+    --accent-pink: #FFB6C1;
+    --accent-green: #90EE90;
+    --accent-gold: #FFD700;
+    --accent-cream: #FFF5E1;
+    
+    /* Text Colors */
+    --text-white: #FFFFFF;
+    --text-light: #F0F0F0;
+    
+    /* Background Colors */
+    --bg-pink: #FFE4E8;
+    --bg-green: #E8F5E9;
+    
+    /* Spacing */
+    --spacing-xs: 10px;
+    --spacing-sm: 15px;
+    --spacing-md: 20px;
+    
+    /* Font */
+    --font-handwritten: 'Nanum Pen Script', cursive;
+    --font-story: 'Poor Story', cursive;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-handwritten);
+    color: var(--text-white);
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-pink) 100%);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    background: rgba(255, 105, 180, 0.95);
+    padding: var(--spacing-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: var(--spacing-md);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-story);
+}
+
+.nav {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--text-white);
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    font-size: 1.3rem;
+    font-family: var(--font-story);
+}
+
+.nav-link:hover {
+    background: var(--accent-gold);
+    color: var(--primary-pink);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Visual - Full Width */
+.main-visual {
+    width: 100%;
+    min-height: 600px;
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-green) 50%, var(--primary-pink) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: var(--spacing-md);
+}
+
+.visual-content {
+    text-align: center;
+    z-index: 10;
+    padding: var(--spacing-md);
+}
+
+.visual-title {
+    font-size: 5rem;
+    color: var(--text-white);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+    margin-bottom: var(--spacing-sm);
+    animation: glow 2s ease-in-out infinite;
+    font-family: var(--font-story);
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-gold);
+    }
+    50% {
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4), 0 0 40px var(--accent-gold), 0 0 60px var(--accent-gold);
+    }
+}
+
+.visual-subtitle {
+    font-size: 2rem;
+    color: var(--text-white);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.visual-decoration {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.deco-icon {
+    font-size: 3.5rem;
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+.deco-icon:nth-child(1) { animation-delay: 0s; }
+.deco-icon:nth-child(2) { animation-delay: 0.2s; }
+.deco-icon:nth-child(3) { animation-delay: 0.4s; }
+.deco-icon:nth-child(4) { animation-delay: 0.6s; }
+.deco-icon:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Snow Effect */
+.snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Contents */
+.contents {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Section */
+.section {
+    margin-bottom: var(--spacing-md);
+    padding: 40px var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--accent-gold);
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-story);
+}
+
+/* About Section */
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.about-text p {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.8;
+    color: var(--text-white);
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tree-illustration {
+    font-size: 10rem;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Traditions Section */
+.traditions-section {
+    background: rgba(255, 182, 193, 0.15);
+}
+
+.traditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.tradition-card {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: var(--spacing-md);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid var(--accent-pink);
+}
+
+.tradition-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(255, 105, 180, 0.4);
+    background: rgba(255, 182, 193, 0.3);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-story);
+}
+
+.card-text {
+    font-size: 1.3rem;
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* Symbols Section */
+.symbols-section {
+    background: rgba(144, 238, 144, 0.15);
+}
+
+.symbols-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.symbol-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: var(--spacing-md);
+    border: 2px solid var(--accent-green);
+    transition: all 0.3s ease;
+}
+
+.symbol-item:hover {
+    transform: translateX(10px);
+    background: rgba(144, 238, 144, 0.3);
+    box-shadow: 0 8px 20px rgba(46, 139, 87, 0.4);
+}
+
+.symbol-icon {
+    font-size: 4rem;
+    min-width: 80px;
+    text-align: center;
+}
+
+.symbol-info h3 {
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-story);
+}
+
+.symbol-info p {
+    font-size: 1.3rem;
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* World Section */
+.world-section {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.world-card {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: var(--spacing-md);
+    text-align: center;
+    border: 2px solid var(--accent-gold);
+    transition: all 0.3s ease;
+}
+
+.world-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4);
+    background: rgba(255, 245, 225, 0.2);
+}
+
+.world-flag {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.world-country {
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-story);
+}
+
+.world-desc {
+    font-size: 1.3rem;
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+/* Message Section */
+.message-section {
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(46, 139, 87, 0.3));
+    border: 3px solid var(--accent-gold);
+}
+
+.message-box {
+    text-align: center;
+}
+
+.message-title {
+    font-size: 3rem;
+    color: var(--accent-gold);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-family: var(--font-story);
+}
+
+.message-text {
+    font-size: 1.6rem;
+    color: var(--text-white);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.message-icons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    font-size: 3rem;
+}
+
+.message-icons span {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.message-icons span:nth-child(1) { animation-delay: 0s; }
+.message-icons span:nth-child(2) { animation-delay: 0.2s; }
+.message-icons span:nth-child(3) { animation-delay: 0.4s; }
+.message-icons span:nth-child(4) { animation-delay: 0.6s; }
+.message-icons span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Footer */
+.footer {
+    background: rgba(255, 105, 180, 0.95);
+    padding: 30px var(--spacing-md);
+    margin-top: var(--spacing-md);
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 1.8rem;
+    color: var(--text-white);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-story);
+}
+
+.footer-copy {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2rem;
+    }
+    
+    .nav {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        font-size: 1.1rem;
+        padding: 6px 15px;
+    }
+    
+    .visual-title {
+        font-size: 3rem;
+    }
+    
+    .visual-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-text p {
+        font-size: 1.3rem;
+    }
+    
+    .tree-illustration {
+        font-size: 6rem;
+    }
+    
+    .traditions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .world-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .symbol-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .message-title {
+        font-size: 2rem;
+    }
+    
+    .message-text {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .visual-title {
+        font-size: 2.5rem;
+    }
+    
+    .deco-icon {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .card-icon,
+    .symbol-icon,
+    .world-flag {
+        font-size: 3rem;
+    }
+}
